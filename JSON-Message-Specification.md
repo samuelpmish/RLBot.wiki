@@ -1,3 +1,7 @@
+# WARNING
+This is an experimental implementation of RLBot. The message format here is likely to change,
+if and when this gets adopted.
+
 ## Messages sent from RLBot (JSON format)
 
 When a match starts, or your bot connects to RLBot mid-match, it will receive
