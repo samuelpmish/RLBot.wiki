@@ -206,4 +206,45 @@ describes the intended recipient.
 }
 ```
 
-Debug Rendering will be supported in the future, but is not implemented yet.
+Basic debug rendering is supported in the `Draw` message type. It allows for 
+batch rendering of polylines and 2D text. The `id` field associates a number with
+the batch of lines and text, so that a bot can leave some rendered content active for longer
+periods of time, and selectively clear others. Note: text currently uses normalized
+coordinates between 0 and 1 for the position.
+
+```js
+{
+  "type": "Draw",
+  "id": 0,
+  "lines": [{
+    "color": [255, 0, 0],
+    "points": [
+      [0, 0, 0],
+      [1, 2, 3],
+      [1, 23, 169],
+      ...
+    ]
+  },{
+      ...
+  }],
+  "text": [{
+    "color": [255, 0, 0],
+    "position": [0.25, 0.1],
+    "scale": 0.1,
+    "text": "this is what I want to display"
+  },{
+    ...
+  }]
+}
+```
+
+Rendered content associated with a bot is automatically cleared when that bot disconnects
+from RLBot. To clear render groups, a bot can also issue `Clear` messages with an appropriate
+`id`.
+
+```js
+{
+  "type": "Clear",
+  "id": 0
+}
+```
