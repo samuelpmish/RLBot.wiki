@@ -20,7 +20,7 @@ not change over time.
   "ball_size": "default",
   "ball_bounciness": "default",
   "boost": "default",
-  "boost_strength": "default",,
+  "boost_strength": "default",
   "gravity": "default",
   "demolition": "default",
   "respawn": "3 seconds",
